@@ -41,5 +41,7 @@ setup(
         'PyYAML>=5.4.1',
         'safetensors',
         'timm',
-    ]
+        'libcst>=1.9.0',
+        'ruff>=0.15.12',
+    ],
 )
