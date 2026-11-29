@@ -15,7 +15,7 @@ setup(
     packages=find_packages(exclude="tests"),  # same as name
     license="Apache 2.0",
     include_package_data=True,
-    python_requires=">=3.8",
+    python_requires=">=3.11",
     install_requires=[
         'nltk>=3.6.7',
         'sentencepiece>=0.1.96',
@@ -24,7 +24,7 @@ setup(
         'jieba>=0.42.1',
         'scikit-learn>=1.0.2',
         'tensorboard>=2.9.0',
-        'transformers>=4.31.0',
+        'transformers>=5.24.1',
         'datasets>=2.0.0',
         'setuptools>=66.0.0',
         'protobuf>=3.19.6',
