@@ -36,3 +36,8 @@ examples/glm_pretrain/examples/glm_pretrain/data.lazy
 examples/vit_cifar100/cifar100
 examples/vit_cifar100/data
 output/
+
+
+/flagai/rsi/modeling/transformer_variants/*/configuration_*.py
+/flagai/rsi/modeling/transformer_variants/*/modeling_*.py
+/flagai/rsi/modeling/transformer_variants/*/__init__.py
