@@ -18,6 +18,13 @@ flagai.egg-info
 test_report
 /data/
 /tests/*/data
+!/tests/rsi/data/
+!/tests/rsi/data/**
+**/__pycache__/
+*.pyc
+.env
+*.local.yaml
+*secret*.yaml
 checkpoints
 checkpoints_in
 checkpoints_out

@@ -1,0 +1,35 @@
+schema_version: "1.0"
+
+run:
+  name: "instruct_default"
+  modality: "instruct"
+  seed: 42
+  executor: "local"
+
+pipeline:
+  max_error_rate: 0.05
+  steps:
+    - id: "instruct_preprocess"
+      stage: "preprocess"
+      op: "instruct.conversation_clean"
+      params:
+        min_turns: 1
+    - id: "instruct_label"
+      stage: "label"
+      op: "instruct.turn_tagger"
+    - id: "instruct_select"
+      stage: "select"
+      op: "instruct.difficulty_filter"
+      params:
+        min_score: 0.0
+        sample_rate: 1.0
+    - id: "instruct_generate"
+      stage: "generate"
+      op: "instruct.evol_rewrite"
+      enabled: false
+    - id: "instruct_model"
+      stage: "model"
+      op: "instruct.curriculum_sort"
+    - id: "instruct_quality"
+      stage: "quality"
+      op: "instruct.response_scorer"

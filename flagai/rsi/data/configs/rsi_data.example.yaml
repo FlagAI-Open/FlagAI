@@ -1,0 +1,62 @@
+# FlagAI Data RSI — Example Unified Configuration
+# Copy this file to rsi_data.yaml and override machine-specific paths in rsi_data.local.yaml.
+
+schema_version: "1.0"
+extends: "presets/pretrain.yaml"
+
+run:
+  name: "cci_pretrain_rsi_example"
+  modality: "pretrain"           # pretrain | instruct | multimodal
+  seed: 42
+  executor: "local"              # local | ray
+
+paths:
+  data_root: "${env:RSI_DATA_ROOT,./data}"
+  model_root: "${env:RSI_MODEL_ROOT,./models}"
+  work_dir: "${env:RSI_WORK_DIR,./outputs/rsi}"
+  cache_dir: "${paths.work_dir}/.cache"
+
+# Named model / LLM endpoint pool (API keys MUST be referenced via api_key_env, never plaintext)
+endpoints:
+  supervisor:
+    provider: "openai_compat"
+    base_url: "${env:RSI_LLM_BASE_URL,https://api.openai.com/v1}"
+    model: "gpt-4o-mini"
+    api_key_env: "RSI_LLM_API_KEY"
+    timeout_sec: 120
+    max_concurrency: 4
+  generator:
+    provider: "mock"
+    model: "mock-generator"
+
+# Sparse pipeline overrides (inherits default steps from extends preset when omitted)
+pipeline:
+  input_path: "${paths.data_root}/raw/pretrain.jsonl"
+  output_path: "${paths.work_dir}/processed.jsonl"
+  max_error_rate: 0.05
+
+# RSI closed-loop workflow controls
+workflow:
+  max_generations: 5
+  fallback_policy: "fail_fast"   # fail_fast | heuristic
+  splits:
+    heldout_per_domain: 1000
+    group_key: "group_id"
+  supervisor:
+    endpoint: "supervisor"
+    history_window: 3
+  gate:
+    primary_metric: "val_score"
+    min_delta: 0.005
+    max_consecutive_rejects: 2
+  search_space:
+    pretrain_select.min_score:
+      type: "float"
+      min: 0.0
+      max: 1.0
+    pretrain_select.sample_rate:
+      type: "float"
+      min: 0.1
+      max: 1.0
+    pretrain_generate.enabled:
+      type: "bool"

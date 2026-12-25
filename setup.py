@@ -12,10 +12,16 @@ setup(
     author="FlagAI-Open",
     author_email="open@baai.ac.cn",
     url="https://github.com/FlagAI-Open/FlagAI",
-    packages=find_packages(exclude="tests"),  # same as name
+    packages=find_packages(exclude=("tests", "tests.*")),  # same as name
     license="Apache 2.0",
     include_package_data=True,
     python_requires=">=3.8",
+    extras_require={
+        "rsi-data-parquet": ["pyarrow>=12.0.0"],
+        "rsi-data-distributed": ["ray>=2.9.0"],
+        "rsi-data-dedup": ["datasketch>=1.6.0", "imagehash>=4.3.0"],
+        "rsi-data-mcp": ["fastmcp>=2.0.0"],
+    },
     install_requires=[
         'nltk>=3.6.7',
         'sentencepiece>=0.1.96',
