@@ -1,0 +1,33 @@
+schema_version: "1.0"
+
+run:
+  name: "multimodal_default"
+  modality: "multimodal"
+  seed: 42
+  executor: "local"
+
+pipeline:
+  max_error_rate: 0.05
+  steps:
+    - id: "mm_preprocess"
+      stage: "preprocess"
+      op: "multimodal.media_ref_clean"
+    - id: "mm_label"
+      stage: "label"
+      op: "multimodal.media_tagger"
+    - id: "mm_select"
+      stage: "select"
+      op: "multimodal.media_filter"
+      params:
+        min_score: 0.0
+        sample_rate: 1.0
+    - id: "mm_generate"
+      stage: "generate"
+      op: "multimodal.qa_synthesize"
+      enabled: false
+    - id: "mm_model"
+      stage: "model"
+      op: "multimodal.manifest_order"
+    - id: "mm_quality"
+      stage: "quality"
+      op: "multimodal.alignment_scorer"

@@ -1,0 +1,35 @@
+schema_version: "1.0"
+
+run:
+  name: "pretrain_default"
+  modality: "pretrain"
+  seed: 42
+  executor: "local"
+
+pipeline:
+  max_error_rate: 0.05
+  steps:
+    - id: "pretrain_preprocess"
+      stage: "preprocess"
+      op: "pretrain.basic_clean"
+      params:
+        min_chars: 16
+    - id: "pretrain_label"
+      stage: "label"
+      op: "pretrain.heuristic_tagger"
+    - id: "pretrain_select"
+      stage: "select"
+      op: "pretrain.score_sampler"
+      params:
+        min_score: 0.0
+        sample_rate: 1.0
+    - id: "pretrain_generate"
+      stage: "generate"
+      op: "pretrain.template_augment"
+      enabled: false
+    - id: "pretrain_model"
+      stage: "model"
+      op: "pretrain.deterministic_shuffle"
+    - id: "pretrain_quality"
+      stage: "quality"
+      op: "pretrain.length_scorer"
